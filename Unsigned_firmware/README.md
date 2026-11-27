@@ -19,10 +19,10 @@ Thread RCP, OpenThread 2.4.6 ([build README](Thread/ot_2.4.6_20261126/README.md)
 
 ```
 Thread/ot_2.4.6_20261126/
-├── thread-446-460800-hardflow-unsinged-20261126.gbl
-├── thread-446-460800-noflow-unsinged-20261126.gbl
-├── thread-446-115200-hardflow-unsinged-20261126.gbl
-└── thread-446-115200-noflow-unsinged-20261126.gbl
+├── thread-246-460800-hardflow-unsinged-20261126.gbl
+├── thread-246-460800-noflow-unsinged-20261126.gbl
+├── thread-246-115200-hardflow-unsinged-20261126.gbl
+└── thread-246-115200-noflow-unsinged-20261126.gbl
 ```
 
 All images use USART0 (TX PB01 / RX PB00, CTS PD03 / RTS PD04), 8-N-1.

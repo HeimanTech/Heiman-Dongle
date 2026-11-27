@@ -2,7 +2,7 @@
 
 OpenThread 2.4.6. The RCP has no stack-side configuration tables — there is
 nothing to tune inside the firmware. Images:
-`thread-446-{460800,115200}-{hardflow,noflow}-unsinged-20261126.gbl`.
+`thread-246-{460800,115200}-{hardflow,noflow}-unsinged-20261126.gbl`.
 
 Pinout and UART settings are shared across builds — see the
 [top-level README](../../../README.md#pinout-and-uart-shared-by-all-builds).

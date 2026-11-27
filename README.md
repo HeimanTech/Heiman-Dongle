@@ -91,7 +91,7 @@ Image files follow `{stack}-{version}-{baudrate}-{flow}-unsinged-{date}.gbl`:
 | Token | Values |
 | -- | -- |
 | `stack` | `zigbee-ncp`, `thread`, `zigbee-router`, `zigbee-thread` |
-| `version` | stack version without dots, per stack: `750` = EmberZNet 7.5.0, `446` = OpenThread 2.4.6 |
+| `version` | stack version without dots, per stack: `750` = EmberZNet 7.5.0, `246` = OpenThread 2.4.6 |
 | `baudrate` | `460800`, `115200` |
 | `flow` | `hardflow` (CTS/RTS) or `noflow` |
 | `unsinged` | historical spelling, kept as-is in all filenames |

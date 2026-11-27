@@ -1,4 +1,4 @@
-<img src="logo.png" alt="Heiman" width="280">
+<img src="img/Heiman%20log.png" alt="Heiman" width="280">
 
 # Heiman Dongle Firmware
 

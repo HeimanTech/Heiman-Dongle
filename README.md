@@ -1,106 +1,135 @@
-# Heiman Zigbee/Thread Dongle Firmware
+<img src="logo.png" alt="Heiman" width="280">
 
-Firmware images for the Heiman USB Zigbee/Thread dongle family, built on
-Silicon Labs **EFR32MG21A020F768IM32** modules (768 kB flash, 64 kB RAM,
-Cortex-M33, +20 dBm PA).
+# Heiman Dongle Firmware
 
-This repository is organized by firmware type and signing status. Stack
-configuration differs between firmware versions, so each build directory
-contains its own README with the exact parameters of that build.
+Prebuilt firmware for the Heiman USB Zigbee/Thread dongle, built on the
+Silicon Labs EFR32MG21A020F768IM32 module (768 kB flash, 64 kB RAM, +20 dBm PA).
+
+`Unsigned_firmware/` holds raw `.gbl` images straight from the build pipeline —
+internal testing and signing input only. `Signed_firmware/` holds the same
+images after production signing with the Heiman image key; those are the
+release artifacts for end users and mass production.
 
 ```
-Signed_firmware/                    Production firmware signed with the Heiman image key
+Signed_firmware/
 ├── README.md
-├── Router/                         Zigbee Router builds (planned)
-├── Thread/                         Thread RCP builds, signed (planned)
-└── ZigbeeAndThread/                Combined Zigbee + Thread builds (planned)
+├── Router/                 Zigbee Router (to be added)
+├── Thread/                 Thread RCP, signed (to be added)
+└── ZigbeeAndThread/        combined Zigbee + Thread (to be added)
 
-Unsigned_firmware/                  Raw (unsigned) builds for internal testing and signing
+Unsigned_firmware/
 ├── README.md
 ├── Zigbee/
-│   ├── README.md                   Zigbee NCP firmware overview (EZSP)
-│   └── ncp_7.4.6_20261126/         Build-specific config: README.md + .gbl images
-└── Thread/
-    ├── README.md                   Thread RCP firmware overview (Spinel)
-    └── ot_2.4.6_20261126/          Build-specific config: README.md + .gbl images
+│   ├── README.md           Zigbee NCP overview (EZSP)
+│   └── ncp_7.4.6_20261126/
+├── Thread/
+│   ├── README.md           Thread RCP overview (Spinel)
+│   └── ot_2.4.6_20261126/
+├── Router/                 reserved
+└── ZigbeeAndThread/        reserved
 ```
 
-## Signed vs. Unsigned firmware
+Each build folder contains a README with the exact stack configuration of that
+build. Stack parameters can change between versions — check the README next to
+the `.gbl` you plan to flash.
 
-* **Unsigned** builds are raw Gecko Bootloader upgrade images (`.gbl`)
-  produced directly by the build pipeline. They are intended for internal
-  development, bench testing, and as input to the signing process.
-* **Signed** builds are the same images after being signed with the production
-  image key. These are the official release artifacts for end users and mass
-  production. Signed images for each category will be added to
-  `Signed_firmware/` as they become available.
-
-## GPIO Pinout (for DIY / custom host integration)
+## Pinout and UART (shared by all builds)
 
 | Function | Pin | Notes |
 | -- | -- | -- |
-| UART TX (MCU → host) | **PB01** | Connect to host RX |
-| UART RX (host → MCU) | **PB00** | Connect to host TX |
-| UART CTS | **PD03** | Used only by `hardflow` builds |
-| UART RTS | **PD04** | Used only by `hardflow` builds |
-| Button | **PA00** | Active **LOW**; bootloader GPIO activation (enter bootloader / firmware update) |
-| LED | **PC00** | Active **LOW**; status LED, controllable from the host on Zigbee NCP builds (custom XNCP frames). Power-on: blinks 5 × 100 ms, then off |
-| SWV debug trace | **PA03** | Serial Wire Viewer output, optional |
+| UART TX (MCU → host) | PB01 | to host RX |
+| UART RX (host → MCU) | PB00 | to host TX |
+| UART CTS / RTS | PD03 / PD04 | hardflow builds only |
+| Button | PA00 | active low; GPIO bootloader entry |
+| LED | PC00 | active low; blinks 5×100 ms on power-up, then off |
+| SWV trace | PA03 | Serial Wire Viewer, optional |
 
-Default host UART setting: **460800 baud, 8-N-1** (115200 baud builds planned,
-see naming convention). `noflow` builds require only TX/RX wiring; `hardflow`
-builds additionally use CTS/RTS.
+| UART parameter | Value |
+| -- | -- |
+| Port | USART0, 8-N-1 |
+| Baud rate | 460800 (default) or 115200 — per file name |
+| Flow control | `hardflow` uses CTS/RTS; `noflow` needs only TX/RX |
+| Oversampling | 4x (required for 460800 baud) |
 
-## File Naming Convention
+### Choosing baud rate and flow control
 
-**Directory naming** — one folder per stack version and build date, under the
-matching category:
+The baud rate and flow control are baked into the image, and the host serial
+port must be configured to the same values — a mismatch shows up as garbled
+frames or a silent NCP.
 
-```
-{category}/{stack}_{version}_{builddate}/
-```
+**Baud rate** — how fast data moves between dongle and host:
 
-Example: `Unsigned_firmware/Zigbee/ncp_7.4.6_20261126/`
+| Baud rate | Use when | Trade-off |
+| -- | -- | -- |
+| 460800 | Default choice. Recommended for most setups | Needs a host serial port that supports it (virtually all USB-serial adapters do) |
+| 115200 | Older hosts, marginal wiring, or UART paths that prove unstable at 460800 | Lower throughput and more latency; on large Zigbee networks with heavy traffic this can become the bottleneck |
 
-**File naming** — every `.gbl` image must follow this format:
+**Flow control** — how the host and dongle avoid overrunning each other's
+receive buffers:
 
-```
-{stack}-{version}-{baudrate}-{flow}-{signed|unsinged}-{date}.gbl
-```
+| Flow control | Wiring | Use when |
+| -- | -- | -- |
+| `hardflow` | 4 wires (TX, RX, CTS, RTS) | Recommended whenever the extra lines are wired. CTS/RTS handshaking pauses the sender before its peer's buffer overflows, which matters under bursty traffic on large networks |
+| `noflow` | 2 wires (TX, RX only) | Simple 2-wire designs and small-to-medium networks. Without handshaking, frames can drop when the receiving side is busy — at 460800 the risk is higher |
+
+Rule of thumb: **460800 + `hardflow`** if the host provides CTS/RTS;
+**115200 + `noflow`** for minimal 2-wire hardware. Any combination works —
+just keep host and firmware consistent.
+
+The power-up LED blink applies to every build — no blink means the image or
+bootloader is not running. After boot, LED behavior is firmware-specific:
+Zigbee NCP builds expose it to the host via XNCP (see the build README);
+Thread RCP builds leave it off.
+
+## Naming
+
+One directory per stack version and build date, `{category}/{stack}_{version}_{builddate}/`,
+e.g. `Unsigned_firmware/Zigbee/ncp_7.4.6_20261126/`.
+
+Image files follow `{stack}-{version}-{baudrate}-{flow}-unsinged-{date}.gbl`:
 
 | Token | Values |
 | -- | -- |
 | `stack` | `zigbee-ncp`, `thread`, `zigbee-router`, `zigbee-thread` |
-| `version` | Stack version, no dots: `446` = EmberZNet 7.4.6 / OpenThread 2.4.6 |
-| `baudrate` | Host UART baud rate: `460800`, `115200` |
-| `flow` | `hardflow` (CTS/RTS on PD03/PD04) or `noflow` (TX/RX only) |
-| `signed` / `unsinged` | `signed` = production-signed image; `unsinged` = raw build (historical spelling, kept for consistency) |
-| `date` | Build date, `YYYYMMDD` |
+| `version` | stack version without dots: `446` = EmberZNet 7.4.6 / OpenThread 2.4.6 |
+| `baudrate` | `460800`, `115200` |
+| `flow` | `hardflow` (CTS/RTS) or `noflow` |
+| `unsinged` | historical spelling, kept as-is in all filenames |
+| `date` | build date, `YYYYMMDD` |
 
-Example: `zigbee-ncp-446-460800-hardflow-unsinged-20261126.gbl`
-(Zigbee NCP, EmberZNet 7.4.6, 460800 baud, hardware flow control, unsigned,
-built 2026-11-26).
+Example: `zigbee-ncp-446-460800-hardflow-unsinged-20261126.gbl`.
 
-### Planned variants
+Roadmap: Zigbee Router and combined Zigbee+Thread builds, signed counterparts
+of every image, further baud rates if needed. New builds must follow the
+naming above.
 
-The following matrix will be extended over time; every new build must follow
-the naming convention above:
+## Flashing
 
-| Dimension | Values |
-| -- | -- |
-| Baud rate | 460800 (current), **115200 (planned)** |
-| Flow control | `hardflow`, `noflow` |
-| Signing | `unsinged` (current), `signed` (planned) |
-| Stacks | Zigbee NCP, Thread RCP, Zigbee Router (planned), Zigbee+Thread combined (planned) |
+The dongle is a USB stick: its USB connector goes straight to the host and
+exposes the module UART as a virtual COM port. No case opening, wiring, or
+external programmer is needed — firmware download and testing run entirely
+over USB.
 
-## Firmware upgrade and recovery procedure
+1. Plug the dongle into a USB port and open the COM port.
+2. Enter the bootloader (press the button on PA00, active low) and send the
+   `.gbl` image with XMODEM-128 "upload gbl". The Gecko Bootloader (UART
+   XMODEM variant for EFR32MG21) is preinstalled and stays intact across
+   firmware updates.
+3. When a Zigbee NCP update changes stack table sizes, format NVM3 and
+   recreate the Zigbee network, then re-pair all devices.
 
-1. Flash the Gecko Bootloader (UART XMODEM, EFR32MG21 target) once.
-2. Use "upload gbl" with the XMODEM (128-byte frame) protocol to send the
-   `.gbl` firmware file to the device.
-3. For Zigbee NCP updates that change stack table sizes, format NVM3 /
-   recreate the Zigbee network and re-pair all devices so the new tables
-   start from a clean state.
+## Custom firmware
 
-Toolchain: GNU ARM Embedded 12.2.1 (`arm-none-eabi-gcc`); all firmware is
-built from Simplicity Studio / SLC projects on Gecko SDK 4.4.6.
+The images in this repository are not the only option — any firmware you
+develop for the EFR32MG21A020F768IM32 can be loaded and tested on the dongle
+the same way:
+
+* Build your application as a Gecko Bootloader upgrade image (`.gbl`) and
+  upload it over USB with XMODEM-128, exactly like the prebuilt images.
+* Keep the bootloader flash region untouched in your build — overwrite it and
+  the dongle can no longer be updated over USB.
+* If your custom firmware is a Zigbee NCP or Thread RCP, follow the pinout
+  and UART settings above so it stays compatible with common host software
+  (EZSP hosts, `ot-br-posix` / `ot-daemon`, etc.).
+* The power-up LED blink on PC00 is a quick sanity check for any build —
+  five 100 ms blinks means the image booted.

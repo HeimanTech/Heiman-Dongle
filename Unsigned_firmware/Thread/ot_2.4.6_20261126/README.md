@@ -1,32 +1,15 @@
-# Thread RCP 2.4.6 — Build 2026-11-26
+# Thread RCP 2.4.6 — 2026-11-26
 
-Build: `thread-446-{baudrate}-{flow}-unsinged-20261126.gbl`
-(hardflow and noflow variants). Unsigned; the signed production version will
-be published under `Signed_firmware/`.
+OpenThread 2.4.6. The RCP has no stack-side configuration tables — there is
+nothing to tune inside the firmware. Images:
+`thread-446-{460800,115200}-{hardflow,noflow}-unsinged-20261126.gbl`.
 
-OpenThread 2.4.6 stack, Gecko SDK Suite 4.4.6. The RCP firmware has no
-stack-side configuration tables; the UART link settings below are the only
-parameters that matter for host integration.
+Pinout and UART settings are shared across builds — see the
+[top-level README](../../../README.md#pinout-and-uart-shared-by-all-builds).
 
-## UART Settings
+## Host notes
 
-| Parameter | Value |
-| -- | -- |
-| UART | USART0, TX PB01 / RX PB00 |
-| CTS / RTS | PD03 / PD04 (`hardflow` builds only) |
-| Baud rate | **460800** 8-N-1 (per file name) |
-| Flow control | per file name: `hardflow` / `noflow` |
-| Oversampling | 4x (required to reach 460800 baud) |
-
-## LED Behavior
-
-| Phase | Indication |
-| -- | -- |
-| Power-on / reset | LED (green) blinks **5 times at 100 ms intervals** (~1 s), then turns off |
-| Running | LED off — the RCP firmware does not drive the LED after boot; the host has no LED control over Spinel |
-
-The power-on blink confirms the firmware booted successfully — if the LED
-does not blink at power-up, the image or bootloader is not running.
-
-Host side: run `ot-daemon` (or `ot-rcp` compatible tooling) with the matching
-baud rate; Spinel protocol over UART.
+- Run `ot-daemon` (or anything Spinel-compatible) with the baud rate matching
+  the file name; Spinel protocol over UART.
+- The RCP does not drive the LED after boot, and there is no LED control over
+  Spinel — only the power-up blink is firmware-generated.

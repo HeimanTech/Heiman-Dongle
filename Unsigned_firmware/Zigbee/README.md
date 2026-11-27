@@ -9,5 +9,5 @@ build folder before flashing.
 
 Builds:
 
-- [ncp_7.4.6_20261126](ncp_7.4.6_20261126/README.md) — EmberZNet 7.4.6,
+- [ncp_7.5.0_20261126](ncp_7.5.0_20261126/README.md) — EmberZNet 7.5.0,
   EZSP v13 (0x0D)

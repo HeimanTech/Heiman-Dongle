@@ -5,14 +5,14 @@ as signing input. Signed production versions live in `Signed_firmware/`.
 
 ## Builds — 2026-11-26
 
-Zigbee NCP, EmberZNet 7.4.6 ([build README](Zigbee/ncp_7.4.6_20261126/README.md)):
+Zigbee NCP, EmberZNet 7.5.0 ([build README](Zigbee/ncp_7.5.0_20261126/README.md)):
 
 ```
-Zigbee/ncp_7.4.6_20261126/
-├── zigbee-ncp-446-460800-hardflow-unsinged-20261126.gbl
-├── zigbee-ncp-446-460800-noflow-unsinged-20261126.gbl
-├── zigbee-ncp-446-115200-hardflow-unsinged-20261126.gbl
-└── zigbee-ncp-446-115200-noflow-unsinged-20261126.gbl
+Zigbee/ncp_7.5.0_20261126/
+├── zigbee-ncp-750-460800-hardflow-unsinged-20261126.gbl
+├── zigbee-ncp-750-460800-noflow-unsinged-20261126.gbl
+├── zigbee-ncp-750-115200-hardflow-unsinged-20261126.gbl
+└── zigbee-ncp-750-115200-noflow-unsinged-20261126.gbl
 ```
 
 Thread RCP, OpenThread 2.4.6 ([build README](Thread/ot_2.4.6_20261126/README.md)):

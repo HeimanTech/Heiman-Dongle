@@ -1,7 +1,7 @@
-# Zigbee NCP 7.4.6 — 2026-11-26
+# Zigbee NCP 7.5.0 — 2026-11-26
 
-EmberZNet 7.4.6. EZSP v13 (0x0D) — the host must implement
-v13 framing. Images: `zigbee-ncp-446-{460800,115200}-{hardflow,noflow}-unsinged-20261126.gbl`.
+EmberZNet 7.5.0. EZSP v13 (0x0D) — the host must implement
+v13 framing. Images: `zigbee-ncp-750-{460800,115200}-{hardflow,noflow}-unsinged-20261126.gbl`.
 
 Pinout and UART settings are shared across builds — see the
 [top-level README](../../../README.md#pinout-and-uart-shared-by-all-builds).

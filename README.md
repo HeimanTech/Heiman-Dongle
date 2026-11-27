@@ -21,7 +21,7 @@ Unsigned_firmware/
 ├── README.md
 ├── Zigbee/
 │   ├── README.md           Zigbee NCP overview (EZSP)
-│   └── ncp_7.4.6_20261126/
+│   └── ncp_7.5.0_20261126/
 ├── Thread/
 │   ├── README.md           Thread RCP overview (Spinel)
 │   └── ot_2.4.6_20261126/
@@ -84,20 +84,20 @@ Thread RCP builds leave it off.
 ## Naming
 
 One directory per stack version and build date, `{category}/{stack}_{version}_{builddate}/`,
-e.g. `Unsigned_firmware/Zigbee/ncp_7.4.6_20261126/`.
+e.g. `Unsigned_firmware/Zigbee/ncp_7.5.0_20261126/`.
 
 Image files follow `{stack}-{version}-{baudrate}-{flow}-unsinged-{date}.gbl`:
 
 | Token | Values |
 | -- | -- |
 | `stack` | `zigbee-ncp`, `thread`, `zigbee-router`, `zigbee-thread` |
-| `version` | stack version without dots: `446` = EmberZNet 7.4.6 / OpenThread 2.4.6 |
+| `version` | stack version without dots, per stack: `750` = EmberZNet 7.5.0, `446` = OpenThread 2.4.6 |
 | `baudrate` | `460800`, `115200` |
 | `flow` | `hardflow` (CTS/RTS) or `noflow` |
 | `unsinged` | historical spelling, kept as-is in all filenames |
 | `date` | build date, `YYYYMMDD` |
 
-Example: `zigbee-ncp-446-460800-hardflow-unsinged-20261126.gbl`.
+Example: `zigbee-ncp-750-460800-hardflow-unsinged-20261126.gbl`.
 
 Roadmap: Zigbee Router and combined Zigbee+Thread builds, signed counterparts
 of every image, further baud rates if needed. New builds must follow the

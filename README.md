@@ -35,6 +35,11 @@ the `.gbl` you plan to flash.
 
 ## Pinout and UART (shared by all builds)
 
+<img src="img/dongle-hardware.png" alt="Heiman USB dongle: setting button and power LED" width="540">
+
+Physical layout: the **setting button** enters the Gecko Bootloader, and the
+**power LED** is the status LED. GPIO mapping is in the pin table below.
+
 | Function | Pin | Notes |
 | -- | -- | -- |
 | UART TX (MCU → host) | PB01 | to host RX |
@@ -111,8 +116,8 @@ external programmer is needed — firmware download and testing run entirely
 over USB.
 
 1. Plug the dongle into a USB port and open the COM port.
-2. Enter the bootloader (press the button on PA00, active low) and send the
-   `.gbl` image with XMODEM-128 "upload gbl". The Gecko Bootloader (UART
+2. Hold the setting button (PA00, active low) to enter the bootloader, then
+   send the `.gbl` image with XMODEM-128 "upload gbl". The Gecko Bootloader (UART
    XMODEM variant for EFR32MG21) is preinstalled and stays intact across
    firmware updates.
 3. When a Zigbee NCP update changes stack table sizes, format NVM3 and

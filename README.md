@@ -79,7 +79,8 @@ recovering a dongle that no longer boots its application:
 2. Press and hold the setting button.
 3. Plug the dongle back in while still holding the button.
 4. Release — the dongle now sits in the bootloader and waits for an
-   XMODEM-128 "upload gbl" transfer over the virtual COM port.
+   XMODEM-128 "upload gbl" transfer over the virtual COM port
+   (115200 baud, 8-N-1, no flow control — the bootloader's fixed settings).
 
 If you plug the dongle in without pressing anything, the normal firmware
 runs instead. In bootloader mode the power-up LED blink does not happen
@@ -108,7 +109,9 @@ start after boot.
 
 The baud rate and flow control are baked into the image, and the host serial
 port must be configured to the same values — a mismatch shows up as garbled
-frames or a silent NCP.
+frames or a silent NCP. These settings describe the application firmware
+only: the bootloader always answers at 115200 baud, 8-N-1, without flow
+control, regardless of which image is installed.
 
 **Baud rate** — how fast data moves between dongle and host:
 
@@ -175,6 +178,11 @@ over USB.
    firmware updates.
 3. When a Zigbee NCP update changes stack table sizes, format NVM3 and
    recreate the Zigbee network, then re-pair all devices.
+
+UART settings differ between the bootloader and the application: the
+bootloader is fixed at **115200 baud, 8-N-1, no flow control**, while the
+application uses the baud rate and flow control encoded in its file name
+(460800/115200, hardflow/noflow).
 
 ## Custom firmware
 

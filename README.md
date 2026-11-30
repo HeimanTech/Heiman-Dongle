@@ -45,7 +45,7 @@ Physical layout: the **setting button** enters the Gecko Bootloader, and the
 | UART TX (MCU → host) | PB01 | to host RX |
 | UART RX (host → MCU) | PB00 | to host TX |
 | UART CTS / RTS | PD03 / PD04 | hardflow builds only |
-| Button | PA00 | active low; GPIO bootloader entry |
+| Setting button | PA00 | active low; bootloader entry — free GPIO in custom firmware (see below) |
 | LED | PC00 | active low; blinks 5×100 ms on power-up, then off |
 | SWV trace | PA03 | Serial Wire Viewer, optional |
 
@@ -133,6 +133,10 @@ the same way:
   upload it over USB with XMODEM-128, exactly like the prebuilt images.
 * Keep the bootloader flash region untouched in your build — overwrite it and
   the dongle can no longer be updated over USB.
+* The setting button (PA00) is yours to use: the bootloader only reads it at
+  boot, so in normal firmware — for example a self-written Zigbee Router
+  build — it can serve as a general-purpose function button (pairing reset,
+  mode switch, etc.).
 * If your custom firmware is a Zigbee NCP or Thread RCP, follow the pinout
   and UART settings above so it stays compatible with common host software
   (EZSP hosts, `ot-br-posix` / `ot-daemon`, etc.).

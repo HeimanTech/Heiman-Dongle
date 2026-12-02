@@ -8,11 +8,15 @@ Silicon Labs EFR32MG21A020F768IM32 module (768 kB flash, 64 kB RAM, +20 dBm PA).
 `Unsigned_firmware/` holds raw `.gbl` images straight from the build pipeline —
 internal testing and signing input only. `Signed_firmware/` holds the same
 images after production signing with the Heiman image key; those are the
-release artifacts for end users and mass production.
+release artifacts for end users and mass production. Unsigned images only run
+on a bootloader without image-signature verification — a production dongle
+(secure boot enabled) rejects them, so production units must be flashed with
+signed images.
 
 ```
 Signed_firmware/
 ├── README.md
+├── Zigbee/                 Zigbee NCP, signed (to be added)
 ├── Router/                 Zigbee Router (to be added)
 ├── Thread/                 Thread RCP, signed (to be added)
 └── ZigbeeAndThread/        combined Zigbee + Thread (to be added)
@@ -183,6 +187,45 @@ UART settings differ between the bootloader and the application: the
 bootloader is fixed at **115200 baud, 8-N-1, no flow control**, while the
 application uses the baud rate and flow control encoded in its file name
 (460800/115200, hardflow/noflow).
+
+## Host software
+
+The dongle is a serial radio: the Zigbee or Thread logic runs on the host.
+Point your host stack at the virtual COM port and configure it with the
+settings encoded in the image file name (baud rate, flow control). Windows
+exposes the port as `COMx`, Linux as `/dev/ttyUSB0` or similar.
+
+**Zigbee NCP images (EZSP)**
+
+Home Assistant / ZHA: add the Zigbee Home Automation integration, radio type
+"EZSP - EmberZNet", select the dongle's port and set the baud rate to match
+the image (460800 for the default builds).
+
+Zigbee2MQTT:
+
+```yaml
+serial:
+  port: COM3            # /dev/ttyUSB0 on Linux
+  adapter: ember        # older Z2M versions: ezsp
+  baudrate: 460800      # match the image file name
+  rtscts: false         # true for hardflow images when the bridge wires CTS/RTS
+```
+
+Other EZSP hosts (openHAB, ioBroker, Domoticz, Jeedom): same port and baud
+rate, EZSP protocol. Host stacks may set their own TX power when forming the
+network — see the TX power note in the Zigbee build README.
+
+**Thread RCP images (Spinel)**
+
+OpenThread Border Router: point `ot-daemon` / `otbr-agent` at the RCP URL
+with the matching baud rate:
+
+```
+spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=460800
+```
+
+Any Spinel-compatible host works; match the baud rate encoded in the file
+name.
 
 ## Custom firmware
 

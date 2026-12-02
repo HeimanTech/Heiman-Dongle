@@ -38,4 +38,6 @@ Capacity:
   CLEAR_LED / STROBE_LED / GET_LED and GET_FREQ / SET_FREQ. Only the
   power-up blink is firmware-generated.
 - Initial TX power is 19.5 dBm; the host can change it at runtime via EZSP
-  `setRadioPower`.
+  `setRadioPower`. Host stacks often set their own power when forming the
+  network (ZHA has historically defaulted to 8 dBm) — check your host's TX
+  power setting if range falls short of expectations.

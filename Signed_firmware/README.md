@@ -7,6 +7,7 @@ official release artifacts for end users and mass production.
 
 | Directory | Contents | Status |
 | -- | -- | -- |
+| `Zigbee/` | Zigbee NCP firmware (EmberZNet), signed | To be added |
 | `Router/` | Zigbee Router firmware | To be added |
 | `Thread/` | Thread RCP firmware, signed | To be added |
 | `ZigbeeAndThread/` | Combined Zigbee + Thread firmware | To be added |

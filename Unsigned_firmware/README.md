@@ -28,6 +28,8 @@ Thread/ot_2.4.6_20261126/
 All images use USART0 (TX PB01 / RX PB00, CTS PD03 / RTS PD04), 8-N-1.
 Firmware overviews: [Zigbee](Zigbee/README.md), [Thread](Thread/README.md).
 
+Verify downloads against `checksums.txt` (SHA256): `sha256sum -c checksums.txt`.
+
 ## Adding builds
 
 Coming next: Zigbee Router, combined Zigbee + Thread, and signed counterparts

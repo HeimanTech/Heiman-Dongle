@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "path": "Unsigned_firmware/Thread/ot_2.4.6_20261126/thread-246-115200-hardflow-unsinged-20261126.gbl",
+      "size_bytes": 109832,
+      "md5": "2b50312720a721788ecc50dd3dbf4b9c",
+      "sha256": "b750be1388d0f8728c1cfa2968c1fa232f577b8662b97aea5869e45bfc8324a6"
+    },
+    {
+      "path": "Unsigned_firmware/Thread/ot_2.4.6_20261126/thread-246-115200-noflow-unsinged-20261126.gbl",
+      "size_bytes": 109832,
+      "md5": "ed95c56aa2f53045d9d3ca8e2642a269",
+      "sha256": "644ba7398388542aec8019d0ba225556026e6cbf214dddf09ace5d3709ef82a7"
+    },
+    {
+      "path": "Unsigned_firmware/Thread/ot_2.4.6_20261126/thread-246-460800-hardflow-unsinged-20261126.gbl",
+      "size_bytes": 109832,
+      "md5": "bff1e211925168092ef5e806089beb5c",
+      "sha256": "b0c9c0d18b40f08ab15a7cbe5867f244a9e5ca301569f6210685635d3c548698"
+    },
+    {
+      "path": "Unsigned_firmware/Thread/ot_2.4.6_20261126/thread-246-460800-noflow-unsinged-20261126.gbl",
+      "size_bytes": 109832,
+      "md5": "e23bcb99bcc168fa18d74940895020fa",
+      "sha256": "91a93df59b497a979dab7a54cd7dcb7eb1c7b3237bf50af109eb11d655bfbccb"
+    },
+    {
+      "path": "Unsigned_firmware/Zigbee/ncp_7.5.0_20261126/zigbee-ncp-750-115200-hardflow-unsinged-20261126.gbl",
+      "size_bytes": 227564,
+      "md5": "7faa1b694e8f8b6b77d55f7863e885c7",
+      "sha256": "a67c7ea8fecddb9a64f06eb761dfc6db05aa224fd16e2d227408d9995c0b508e"
+    },
+    {
+      "path": "Unsigned_firmware/Zigbee/ncp_7.5.0_20261126/zigbee-ncp-750-115200-noflow-unsinged-20261126.gbl",
+      "size_bytes": 227564,
+      "md5": "d6301424e776fe1756c332172d0346f7",
+      "sha256": "92373b6e6ff0d72ced551b6a82cfe9a9ec1908daffe0a0811714b2a87047abcc"
+    },
+    {
+      "path": "Unsigned_firmware/Zigbee/ncp_7.5.0_20261126/zigbee-ncp-750-460800-hardflow-unsinged-20261126.gbl",
+      "size_bytes": 227564,
+      "md5": "724833aae371eb89525040514606d487",
+      "sha256": "99c6a2b4605d3a3e5e9829687d617849516f460139be5465459c0d98341516bd"
+    },
+    {
+      "path": "Unsigned_firmware/Zigbee/ncp_7.5.0_20261126/zigbee-ncp-750-460800-noflow-unsinged-20261126.gbl",
+      "size_bytes": 227564,
+      "md5": "224bb89f2cd52bf6221ea3dc32f08cdb",
+      "sha256": "7912fc98151451868a27f7f0e8e6db75f15a978e9b1fbf088936dd86e4c7c791"
+    }
+  ]
+}

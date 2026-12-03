@@ -29,6 +29,8 @@ All images use USART0 (TX PB01 / RX PB00, CTS PD03 / RTS PD04), 8-N-1.
 Firmware overviews: [Zigbee](Zigbee/README.md), [Thread](Thread/README.md).
 
 Verify downloads against `checksums.txt` (SHA256): `sha256sum -c checksums.txt`.
+Per-image MD5, SHA256, and file size are also available in
+[`firmware-manifest.json`](firmware-manifest.json) for scripted verification.
 
 ## Adding builds
 

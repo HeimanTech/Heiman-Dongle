@@ -25,8 +25,18 @@ Thread/ot_2.4.6_20261126/
 └── thread-246-115200-noflow-unsinged-20261126.gbl
 ```
 
-All images use USART0 (TX PB01 / RX PB00, CTS PD03 / RTS PD04), 8-N-1.
-Firmware overviews: [Zigbee](Zigbee/README.md), [Thread](Thread/README.md).
+Zigbee Router, V10 ([build README](Router/router_10_20261209/README.md)):
+
+```
+Router/router_10_20261209/
+└── zigbee-router-10-20261209.gbl
+```
+
+All NCP/RCP images use USART0 (TX PB01 / RX PB00, CTS PD03 / RTS PD04), 8-N-1.
+The Router build does not expose its UART to the host — see
+[Router/README.md](Router/README.md).
+Firmware overviews: [Zigbee](Zigbee/README.md), [Thread](Thread/README.md),
+[Router](Router/README.md).
 
 Verify downloads against `checksums.txt` (SHA256): `sha256sum -c checksums.txt`.
 Per-image MD5, SHA256, and file size are also available in
@@ -34,7 +44,8 @@ Per-image MD5, SHA256, and file size are also available in
 
 ## Adding builds
 
-Coming next: Zigbee Router, combined Zigbee + Thread, and signed counterparts
-of the images above. Follow the naming convention in the top-level README and
-place each image in a `{stack}_{version}_{builddate}/` directory with its own
-README.
+Coming next: combined Zigbee + Thread, and signed counterparts of the images
+above. Follow the naming convention in the top-level README and place each
+image in a `{stack}_{version}_{builddate}/` directory with its own README.
+Router images omit the `{baudrate}` and `{flow}` tokens, since the Router
+build has no host-facing serial interface.

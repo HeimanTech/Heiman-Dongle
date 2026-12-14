@@ -29,7 +29,9 @@ Unsigned_firmware/
 ├── Thread/
 │   ├── README.md           Thread RCP overview (Spinel)
 │   └── ot_2.4.6_20261126/
-├── Router/                 reserved
+├── Router/
+│   ├── README.md           Zigbee Router overview (standalone, no host UART)
+│   └── router_10_20261209/
 └── ZigbeeAndThread/        reserved
 ```
 

@@ -47,6 +47,12 @@
       "size_bytes": 227564,
       "md5": "224bb89f2cd52bf6221ea3dc32f08cdb",
       "sha256": "7912fc98151451868a27f7f0e8e6db75f15a978e9b1fbf088936dd86e4c7c791"
+    },
+    {
+      "path": "Unsigned_firmware/Router/router_10_20261209/zigbee-router-10-20261209.gbl",
+      "size_bytes": 215712,
+      "md5": "8e76b300e08ac6651fc94f128c4825c3",
+      "sha256": "70a210d70039abf5cdc12d65223216f9d8c06616833617a74c1554eb5f0a1a7e"
     }
   ]
 }

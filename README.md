@@ -5,6 +5,8 @@
 Prebuilt firmware for the Heiman USB Zigbee/Thread dongle, built on the
 Silicon Labs EFR32MG21A020F768IM32 module (768 kB flash, 64 kB RAM, +20 dBm PA).
 
+<img src="img/HS1ZT.png" alt="Heiman HS1ZT Zigbee/Thread dongle" width="480">
+
 `Unsigned_firmware/` holds raw `.gbl` images straight from the build pipeline —
 internal testing and signing input only. `Signed_firmware/` holds the same
 images after production signing with the Heiman image key; those are the
